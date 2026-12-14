@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `AGENTS.md` with repository guidance for coding agents and automated reviewers, and a `CLAUDE.md` that imports it.
+
 ### Changed
 
 - Update the pinned CodeQL init and analyze Actions to 4.39.3 (full commit SHA pins).
