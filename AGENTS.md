@@ -30,7 +30,7 @@ npm run audit             # all severities, not only high
 npm run verify:release
 ```
 
-Run `npm run types` after changing Worker configuration. Do not use `--force` or `--legacy-peer-deps` to hide dependency conflicts.
+For a release PR, also run `npm run package:release` and inspect the bundle, as the release steps in CONTRIBUTING.md require. Run `npm run types` after changing Worker configuration. Do not use `--force` or `--legacy-peer-deps` to hide dependency conflicts.
 
 ## Repository conventions
 
@@ -44,6 +44,6 @@ Run `npm run types` after changing Worker configuration. Do not use `--force` or
 ## Review and merge
 
 - A PR merges only when every required check passes on the current head, a code review has completed on that head, every finding is addressed and every conversation is resolved. A skipped or rate-limited review status is not a review.
-- The review bot does not review Dependabot PRs or lockfile-only diffs. Verify a Dependabot bump locally and re-open it as a maintainer PR, then close the bot PR. When the bump touches `package.json`, the override register or the changelog, the bot reviews those files. When the diff is lockfile-only, the maintainer reviews the resolved versions and advisories directly; that maintainer review is the code review for the PR.
+- CodeRabbit is the review bot; its review and status appear on the PR. It does not review Dependabot PRs and skips `package-lock.json`. Verify a Dependabot bump locally and re-open it as a maintainer PR with its changelog entry, then close the bot PR. CodeRabbit reviews the `package.json`, override register and changelog changes; the maintainer reviews the resolved lockfile versions and advisories directly. Together those are the code review for a dependency PR.
 - When two advisories land together, fix them in one consolidated PR; separate bot PRs cannot each go green.
 - Agents never approve or merge on their own judgment. The maintainer decides.
