@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `AGENTS.md` with repository guidance for coding agents and automated reviewers, and a `CLAUDE.md` that imports it.
+
+### Security
+
+- Override `ws` to 8.23.2 under Miniflare (GHSA-37g9-w4hg-h9qr) and resolve `cross-spawn` 7.1.2 within the SDK's range (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f). Development and test tooling only; the deployed Worker is unchanged.
+
 ### Changed
 
 - Update the pinned CodeQL init and analyze Actions to 4.39.3 (full commit SHA pins).
