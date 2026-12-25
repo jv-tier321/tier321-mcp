@@ -156,9 +156,12 @@ describe('list_use_cases', () => {
 describe('get_contact_methods', () => {
   it('returns contact email and form URL', async () => {
     const res = (await callTool('get_contact_methods')) as CallToolSuccess
-    const text = res.result.content[0]!.text
-    expect(text).toMatch(/hello@example\.com/)
-    expect(text).toMatch(/example\.com\/contact/)
+    const payload = JSON.parse(res.result.content[0]!.text) as {
+      email: string
+      contact_form: string
+    }
+    expect(payload.email).toBe('hello@example.com')
+    expect(payload.contact_form).toBe('https://example.com/contact')
   })
 })
 
