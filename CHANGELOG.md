@@ -12,11 +12,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Security
 
-- Override `ws` to 8.23.2 under Miniflare (GHSA-37g9-w4hg-h9qr) and resolve `cross-spawn` 7.1.2 within the SDK's range (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f). Development and test tooling only; the deployed Worker is unchanged.
+- Override `ws` to 8.23.2 (GHSA-37g9-w4hg-h9qr) and resolve `cross-spawn` 7.1.2 within the SDK's range (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f). Development and test tooling only; the deployed Worker is unchanged.
+- Update Vite to 8.4.4 (GHSA-p4f5-76q4-ffq7) and semver to 7.8.6 (GHSA-rfgr-cjwv-66j6) in the development and test tooling.
+- Update the MCP SDK's transitive Hono dependency to 4.13.28, resolving GHSA-fchq-xxfc-3c5m together with the later fixes published in GHSA-35wx-x9pq-979x, GHSA-4g8q-x826-x59j, GHSA-c3fr-c59r-vjqg, GHSA-fp85-3h2p-83r3, GHSA-j3r2-rrfw-mq2r, GHSA-mw99-gmf7-9h45, GHSA-w7f3-43qv-6mx9 and GHSA-wc4m-2pcm-27j4.
+- Update the pinned CodeQL init and analyze Actions to 4.39.7, which includes the fix for GHSA-r4rr-x8p7-qv2x.
 
 ### Changed
 
-- Update the pinned CodeQL init and analyze Actions to 4.39.3 (full commit SHA pins).
+- Update the MCP SDK to 1.32.3, CfWorker JSON Schema to 4.1.9, Wrangler to 4.176.0, Workers types to 5.20261217.1, TypeScript to 7.1.2 and tsx to 4.23.16.
+- Limit the `undici` override to the Cloudflare test pool's Miniflare, so Wrangler's own Miniflare keeps the Undici 8 release it declares, and make the `ws` override global. The test pool still pins older Undici, `ws` and Zod releases.
+- Update the pinned `actions/setup-node` Action to 7.2.0 (full commit SHA pin).
+- Check the exact email and form URL in the `get_contact_methods` test instead of an unanchored pattern.
 
 ## [0.2.4] - 2026-11-16
 
