@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Limit the `undici` override to the Cloudflare test pool's Miniflare, so Wrangler's own Miniflare keeps the Undici 8 release it declares, and make the `ws` override global. The test pool still pins older Undici, `ws` and Zod releases.
 - Update the pinned `actions/setup-node` Action to 7.2.0 (full commit SHA pin).
 - Check the exact email and form URL in the `get_contact_methods` test instead of an unanchored pattern.
+- Extend the copyright years in `NOTICE` to 2026-2027.
 
 ## [0.2.4] - 2026-11-16
 
